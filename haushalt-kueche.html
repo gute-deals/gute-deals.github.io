@@ -94,9 +94,11 @@
   var host = "";
   try { host = new URL(document.referrer).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { host = ""; }
   var kanal = p.get("quelle");
+  var app = /\bInstagram [0-9]/.test(navigator.userAgent || "");
   if (KANAELE.indexOf(kanal) < 0) {
-    if (!host) { kanal = "direkt"; }
-    else if (host === ort.hostname) { kanal = "intern"; }
+    if (host && host === ort.hostname) { kanal = "intern"; }
+    else if (app) { kanal = "instagram"; }
+    else if (!host) { kanal = "direkt"; }
     else if (/(^|\.)pinterest\./.test(host)) { kanal = "pinterest"; }
     else if (/(^|\.)instagram\.com$/.test(host)) { kanal = "instagram"; }
     else if (/(^|\.)(google|bing|duckduckgo|ecosia|startpage|qwant|yahoo)\./.test(host)) { kanal = "suche"; }
